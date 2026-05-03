@@ -5,3 +5,9 @@ services:
     restart: unless-stopped
     ports:
       - "3100:80"
+    networks:
+      - proxy_network
+
+networks:
+  proxy_network:
+    external: true
