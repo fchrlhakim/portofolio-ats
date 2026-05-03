@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* ─── Base Styles ─────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 bg-neutral-50 text-gray-800;
+  }
+}
+
+/* ─── Dot Grid Background ─────────────────────────────────────────────────── */
+
+.dot-grid {
+  background-image: radial-gradient(circle, #d4d4d4 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Timeline line ───────────────────────────────────────────────────────── */
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e5e5e5;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #171717;
+  border: 2px solid #fafafa;
+}
+
+.timeline-item:last-child::before {
+  bottom: 50%;
+}
+
+/* ─── Active nav indicator ────────────────────────────────────────────────── */
+
+.nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #171717;
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ─── Print Styles ────────────────────────────────────────────────────────── */
+
+@media print {
+  .no-print,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  .dot-grid {
+    background-image: none !important;
+  }
+
+  html {
+    font-size: 10pt;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    margin: 0.4in 0.5in;
+    size: A4;
+  }
+
+  #root {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  main,
+  section {
+    padding: 0 !important;
+    break-inside: avoid;
+  }
+
+  /* Flatten timeline for print */
+  .timeline-item {
+    padding-left: 0 !important;
+  }
+
+  .timeline-item::before,
+  .timeline-item::after {
+    display: none !important;
+  }
+
+  /* Flatten grid for print */
+  .print-flat {
+    display: block !important;
+    grid-template-columns: none !important;
+  }
+
+  .print-flat > * {
+    margin-bottom: 8pt;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  h1 {
+    font-size: 18pt !important;
+    margin-bottom: 2pt !important;
+  }
+
+  h2 {
+    font-size: 12pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  h3 {
+    font-size: 10.5pt !important;
+  }
+
+  p,
+  li {
+    font-size: 9.5pt !important;
+    line-height: 1.4 !important;
+  }
+
+  ul {
+    margin-top: 2pt !important;
+    margin-bottom: 2pt !important;
+  }
+
+  a {
+    color: black !important;
+    text-decoration: none !important;
+  }
+}
